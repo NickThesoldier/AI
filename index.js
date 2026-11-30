@@ -15,7 +15,7 @@ app.post('/chat', async (req, res) => {
     }
 
     try {
-        -- Send the message to OpenAI securely from the server backend
+        // Send the message to OpenAI securely from the server backend
         const aiResponse = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: {
