@@ -4,7 +4,6 @@ const app = express();
 
 app.use(express.json());
 
-// Pulls your secret API key safely from Render's Environment Variables
 const API_KEY = process.env.OPENAI_API_KEY;
 
 app.post('/chat', async (req, res) => {
@@ -15,7 +14,6 @@ app.post('/chat', async (req, res) => {
     }
 
     try {
-        // Send the message to OpenAI securely from the server backend
         const aiResponse = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: {
@@ -46,9 +44,3 @@ app.post('/chat', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Proxy server running on port ${PORT}`));
-```[cite: 13]
-
-### How to Apply:
-1. Replace everything in your `index.js` file with the code block above[cite: 13].
-2. Save and push/redeploy on Render.
-3. Verify the build succeeds in your Render logs without any exit status 1 errors[cite: 14].
