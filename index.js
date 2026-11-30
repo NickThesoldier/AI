@@ -5,11 +5,11 @@ const app = express();
 app.use(express.json());
 
 // Pulls your secret API key safely from Render's Environment Variables
-const API_KEY = process.env.AI_API_KEY;
+const API_KEY = process.env.OPENAI_API_KEY;
 
 app.post('/chat', async (req, res) => {
     const userPrompt = req.body.prompt;
-    
+
     if (!userPrompt) {
         return res.status(400).json({ reply: "No prompt provided." });
     }
@@ -29,11 +29,12 @@ app.post('/chat', async (req, res) => {
         });
 
         const data = await aiResponse.json();
-        
+
         if (data.choices && data.choices[0] && data.choices[0].message) {
             const replyText = data.choices[0].message.content;
             res.json({ reply: replyText });
         } else {
+            console.error("OpenAI Error Response:", data);
             res.status(500).json({ reply: "AI service returned an unexpected format." });
         }
 
@@ -45,3 +46,7 @@ app.post('/chat', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Proxy server running on port ${PORT}`));
+```[cite: 13]
+
+### Important Reminder for Render:
+Make sure that in your [Render Dashboard](https://dashboard.render.com/) under your service's **Environment** tab, you have added an environment variable named **`OPENAI_API_KEY`** with your actual OpenAI API key value as its content.
