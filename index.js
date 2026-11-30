@@ -48,5 +48,7 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Proxy server running on port ${PORT}`));
 ```[cite: 13]
 
-### Important Reminder for Render:
-Make sure that in your [Render Dashboard](https://dashboard.render.com/) under your service's **Environment** tab, you have added an environment variable named **`OPENAI_API_KEY`** with your actual OpenAI API key value as its content.
+### How to Apply:
+1. Replace everything in your `index.js` file with the code block above[cite: 13].
+2. Save and push/redeploy on Render.
+3. Verify the build succeeds in your Render logs without any exit status 1 errors[cite: 14].
